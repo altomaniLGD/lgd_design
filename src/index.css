@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --legendary-yellow: #f2f729;
+  --legendary-yellow-ink: #0a0a0a;
+  --legendary-blue: #0051ff;
+  --legendary-blue-hover: #0043d6;
+  --radius-card: 1rem;
+  --surface-canvas: #fafafa;
+  --surface-card: #ffffff;
+  --surface-subtle: #f2f2f3;
+  --border-subtle: #e4e4e7;
+  --text-primary: #0a0a0a;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+
+  --rc-drag-handle-size: 12px;
+  --rc-drag-handle-mobile-size: 22px;
+  --rc-drag-handle-bg-colour: rgba(0, 0, 0, 0.45);
+  --rc-drag-bar-size: 6px;
+  --rc-border-color: rgba(242, 247, 41, 0.9);
+  --rc-focus-color: #0051ff;
+}
+
+.dark {
+  --surface-canvas: #000000;
+  --surface-card: #0c0c0c;
+  --surface-subtle: #161616;
+  --border-subtle: #242424;
+  --text-primary: #fafafa;
+  --text-secondary: #b4b4b8;
+  --text-muted: #8a8a91;
+}
+
+@layer base {
+  html {
+    font-family: 'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--legendary-blue);
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline: 2px solid var(--legendary-yellow);
+    outline-offset: 2px;
+  }
+}
+
+.tracos-bg {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 58px,
+    var(--legendary-blue) 58px 60px,
+    transparent 60px 120px
+  );
+  background-size: 120px 36px;
+  background-repeat: repeat;
+}
+
+.checkerboard-bg {
+  background-color: #f4f4f5;
+  background-image:
+    linear-gradient(45deg, #e4e4e7 25%, transparent 25%),
+    linear-gradient(-45deg, #e4e4e7 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e4e4e7 75%),
+    linear-gradient(-45deg, transparent 75%, #e4e4e7 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.dark .checkerboard-bg {
+  background-color: #141414;
+  background-image:
+    linear-gradient(45deg, #222222 25%, transparent 25%),
+    linear-gradient(-45deg, #222222 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #222222 75%),
+    linear-gradient(-45deg, transparent 75%, #222222 75%);
+}
+
+/* Range input styling aligned with Legendary palette */
+input[type='range'].lgd-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--border-subtle);
+  cursor: pointer;
+}
+
+input[type='range'].lgd-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--legendary-blue);
+  border: 2px solid var(--surface-card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 140ms ease;
+}
+
+.dark input[type='range'].lgd-range::-webkit-slider-thumb {
+  background: var(--legendary-yellow);
+  border-color: #000000;
+}
+
+input[type='range'].lgd-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type='range'].lgd-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--legendary-blue);
+  border: 2px solid var(--surface-card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 140ms ease;
+}
+
+.dark input[type='range'].lgd-range::-moz-range-thumb {
+  background: var(--legendary-yellow);
+  border-color: #000000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Override react-image-crop visual handles */
+.ReactCrop__crop-selection {
+  border: 1.5px solid var(--legendary-blue);
+}
+
+.dark .ReactCrop__crop-selection {
+  border: 1.5px solid var(--legendary-yellow);
+}
+
+.ReactCrop__drag-handle::after {
+  background-color: var(--legendary-blue) !important;
+  border-color: #ffffff !important;
+  border-radius: 2px;
+}
+
+.dark .ReactCrop__drag-handle::after {
+  background-color: var(--legendary-yellow) !important;
+  border-color: #000000 !important;
+}
